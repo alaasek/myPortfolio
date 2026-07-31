@@ -160,8 +160,8 @@ const achievements = [
 const aboutStats = [
   { to: 4, label: "Projects shipped" },
   { to: 10, suffix: "+", label: "Technologies" },
-  { to: 2, label: "Companies" },
-  { to: 2, suffix: "+", label: "Years learning AI" },
+  { to: 1, label: "Companies" },
+  { to: 1, suffix: "+", label: "Years learning AI" },
 ];
 
 /* ---------------------------------------------------------------- */
