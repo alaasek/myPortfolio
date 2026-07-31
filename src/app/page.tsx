@@ -132,16 +132,6 @@ const experience = [
     ],
     tech: ["Python", "Django", "SQL"],
   },
-  {
-    company: "Djezzy",
-    role: "Web Developer",
-    dates: "2023",
-    points: [
-      "Developed and maintained web features for internal platforms.",
-      "Collaborated with cross-functional teams on delivery timelines.",
-    ],
-    tech: ["JavaScript", "HTML", "CSS"],
-  },
 ];
 
 const achievements = [
@@ -406,7 +396,7 @@ function About() {
               </h4>
               <ul className="space-y-2 text-sm text-muted list-disc list-inside">
                 <li>Software Engineer at Banque Nationale d'Algérie</li>
-                <li>Web Developer at Djezzy</li>
+                
               </ul>
             </div>
             <div className="glass rounded-2xl p-6">
