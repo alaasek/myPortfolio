@@ -125,7 +125,7 @@ const experience = [
   {
     company: "Banque Nationale d'Algérie",
     role: "Software Engineer",
-    dates: "2024 — Present",
+    dates: "2024 — 2025",
     points: [
       "Built and maintained internal tools for bank guarantee tracking.",
       "Worked across the stack from database design to UI delivery.",
