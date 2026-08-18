@@ -68,48 +68,89 @@ const techPills = [
   "C# / WPF",
   "Git",
   "Figma",
+  "RAG",
+  "LLMs",
+  "Ollama",
+  "ChromaDB",
+  "Sentence Transformers"
 ];
 
 type Project = {
   id: number;
   title: string;
-  category: "Full-Stack" | "Web" | "Data";
+  category: "Full-Stack" | "Web" | "Mobile" | "Machine Learning" | "AI";
   desc: string;
   tags: string[];
   live: string;
   repo: string;
+  status?: "In Progress" | "Completed" | "On Hold"
 };
 
 const projects: Project[] = [
+   {
+  id: 1,
+  title: "KnowFlow AI — RAG Document Assistant",
+  category: "AI",
+  desc: "An AI-powered Retrieval-Augmented Generation (RAG) platform that allows users to upload PDFs, DOCX, Markdown and text files, indexes them using semantic embeddings, and answers questions with citations grounded in the uploaded documents. Built with a production-oriented architecture featuring FastAPI, ChromaDB, local LLM inference via Ollama, and a modern Next.js dashboard.",
+  tags: [
+    "FastAPI",
+    "Next.js",
+    "TypeScript",
+    "Python",
+    "ChromaDB",
+    "Ollama",
+    "Llama 3.2",
+    "RAG",
+    "Vector Search",
+    "Tailwind CSS"
+  ],
+  live: "[ Run Locally ] [ GitHub ] [ Architecture ]",
+  repo: "https://github.com/alaasek/RAG-chatbot",
+  status: "In Progress"
+},
   {
-    id: 1,
+    id: 4,
     title: "Ticketing Platform",
     category: "Full-Stack",
     desc: "Web-based ticketing system with event management, ticket booking, QR-code validation, and an admin dashboard for real-time tracking.",
     tags: ["Next.js", "PostgreSQL", "React", "Tailwind CSS"],
     live: "https://ticketing-platform-nu.vercel.app/",
     repo: "https://github.com/alaasek/TicketingPlatform.git",
+    status: "In Progress"
   },
   {
-    id: 2,
-    title: "Analytics Dashboard",
-    category: "Data",
-    desc: "Responsive dashboard with charts, filters, and CSV export. Performance-focused and accessible.",
-    tags: ["React", "FastAPI", "Recharts"],
-    live: "#",
-    repo: "#",
-  },
+  id: 2,
+  title: "Restaurant & Coffee E-Menu",
+  category: "Web",
+  desc: "Modern digital menu website for restaurants and cafés featuring responsive design, QR code access, categorized menus, smooth animations, and an elegant user experience optimized for mobile devices.",
+  tags: ["Next.js", "React", "Tailwind CSS", "TypeScript"],
+  live: "https://menu-coral-kappa.vercel.app/",
+  repo: "https://github.com/alaasek/menu",
+  status: "Completed"
+},
+{
+  id: 3,
+  title: "Long-Term Treatment Companion",
+  category: "Mobile",
+  desc: "A mobile application designed to support patients undergoing long-term treatments by helping them manage medication schedules, track treatment progress, receive reminders, and maintain communication throughout their healthcare journey.",
+  tags: ["React Native", "TypeScript", "Mobile", "Healthcare"],
+  live: "#",
+  repo: "https://github.com/alaasek/PexinovaHealth",
+  status: "In Progress"
+},
+
   {
-    id: 3,
-    title: "International Bank Guarantee Management",
+    id: 7,
+    title: "PFE - International Bank Guarantee Management",
     category: "Full-Stack",
-    desc: "Internal system for managing and tracking international bank guarantees, built during my time at Banque Nationale d'Algérie.",
-    tags: ["Django", "Python", "SQL"],
-    live: "#",
-    repo: "#",
+    desc: "A professional desktop management application built with C# and .NET 8/WPF, following the MVVM architecture. The application integrates SQL Server and Entity Framework Core, with features for document management, PDF/Excel processing, data visualization, and user authentication.",
+    tags: ["C#", ".NET 8", "WPF", "MVVM", "SQL Server", "Entity Framework Core", "Material Design", "LiveCharts", "PDF", "Excel"],
+    live: "https://github.com/alaasek/PFE/releases",
+    repo: "https://github.com/alaasek/PFE",
+    status: "Completed"
   },
   {
-    id: 4,
+    id: 6,
     title: "HR Management",
     category: "Web",
     desc: "HR management tool for tracking employee records and internal workflows.",
@@ -117,27 +158,68 @@ const projects: Project[] = [
     live: "#",
     repo: "#",
   },
+  {
+  id: 5,
+  title: "AI-Based Crop Classification from Satellite Imagery",
+  category: "Machine Learning",
+  desc: "Research-oriented machine learning project focused on crop classification from Sentinel-2 multispectral satellite imagery. Implemented preprocessing, feature extraction, model training, and evaluation to improve agricultural land-cover mapping using Earth observation data.",
+  tags: [
+    "Python",
+    "Machine Learning",
+    "Remote Sensing",
+    "Sentinel-2",
+    "Earth Observation"
+  ],
+  live: "#",
+  repo: "https://github.com/alaasek/crop-classificationML",
+  status: "Completed"
+},
+{
+  id: 8,
+  title: "Modern E-Commerce Platform",
+  category: "Full-Stack",
+  desc: "A modern e-commerce platform currently under active development. Features include product browsing, responsive shopping experience, authentication, shopping cart, and a scalable architecture designed for future payment integration, order management, and an administrative dashboard.",
+  tags: [
+    "Next.js",
+    "TypeScript",
+    "Tailwind CSS",
+    "React",
+    "E-Commerce"
+  ],
+  live: "https://business-frontend-blush.vercel.app/",
+  repo: "https://github.com/alaasek/businessFrontend",
+  status: "In Progress"
+},
 ];
 
-const FILTERS = ["All", "Full-Stack", "Web", "Data"] as const;
+const FILTERS = [
+  "All",
+  "AI",
+  "Full-Stack",
+  "Web",
+  "Mobile",
+  "Machine Learning",
+] as const;
 
 const experience = [
   {
-    company: "Banque Nationale d'Algérie",
+    company: "Algerian National Bank",
     role: "Software Engineer",
-    dates: "2024 — 2025",
+    dates: "january 2025 — mai 2025",
     points: [
       "Built and maintained internal tools for bank guarantee tracking.",
       "Worked across the stack from database design to UI delivery.",
     ],
-    tech: ["Python", "Django", "SQL"],
+    tech: ["C#", ".NET 8", "WPF", "MVVM", "SQL Server", "Entity Framework Core", "Material Design", "LiveCharts", "PDF", "Excel"],
+
+    projectId: 4, // ID of "International Bank Guarantee Management"
   },
 ];
 
 const achievements = [
   {
     icon: Users,
-    title: "Data Science Club — Founder",
+    title: "Data Science Club — Core TEAM",
     desc: "Founded and lead a student club focused on applied data science and ML learning at USTHB.",
   },
   {
@@ -145,16 +227,17 @@ const achievements = [
     title: "Ideathon Participant",
     desc: "Competed in an Ideathon, developing and pitching a product concept under time constraints.",
   },
+   {
+    icon: Trophy,
+    title: "Pexilis Hackathon Participant",
+    desc: "Competed in a Hackathon, developing and pitching a product concept under time constraints.",
+  },
   {
     icon: GraduationCap,
     title: "Huawei AI Certification",
     desc: "Certified in AI fundamentals through Huawei's certification program.",
   },
-  {
-    icon: Briefcase,
-    title: "Mentorship Certification",
-    desc: "Certified in mentorship, supporting peers in technical and academic growth.",
-  },
+
 ];
 
 const aboutStats = [
@@ -178,7 +261,7 @@ function Navbar() {
   return (
     <header className="fixed top-0 w-full z-50">
       <motion.div
-        className="h-[2px] origin-left"
+        className="h-0.5 origin-left"   
         style={{ scaleX: progress, background: "var(--gradient-primary)" }}
       />
       <div className="glass border-b border-border">
@@ -200,7 +283,7 @@ function Navbar() {
                 {active === item.id && (
                   <motion.span
                     layoutId="nav-underline"
-                    className="absolute -bottom-0.5 left-0 right-0 h-[2px] rounded-full"
+                    className="absolute -bottom-0.5 left-0 right-0 h-0.5 rounded-full"
                     style={{ background: "var(--gradient-primary)" }}
                   />
                 )}
@@ -302,7 +385,7 @@ function Hero() {
             transition={{ duration: 0.7, delay: 0.25 }}
             className="mt-6 text-lg text-muted max-w-lg"
           >
-            Master's student in Artificial Intelligence at USTHB, building intelligent
+            Master &apos; s student in Artificial Intelligence at USTHB, building intelligent
             applications, clean interfaces, and reliable backend systems.
           </motion.p>
 
@@ -378,7 +461,7 @@ function About() {
             <p className="mt-4 text-lg text-muted leading-relaxed">
               I love turning ideas into elegant, scalable applications — blending
               interface design, backend architecture, and AI-powered workflows. Currently
-              pursuing a Master's in Artificial Intelligence at USTHB, Algiers, after
+              pursuing a Master &apos;s in Artificial Intelligence at USTHB, Algiers, after
               completing a Licence in Computer Science.
             </p>
           </motion.div>
@@ -395,8 +478,7 @@ function About() {
                 <Briefcase size={16} /> Experience
               </h4>
               <ul className="space-y-2 text-sm text-muted list-disc list-inside">
-                <li>Software Engineer at Banque Nationale d'Algérie</li>
-                
+                <li>Software Engineer at Algerian National Bank</li>
               </ul>
             </div>
             <div className="glass rounded-2xl p-6">
@@ -500,7 +582,9 @@ function Projects() {
         >
           <div>
             <h3 className="font-display text-4xl font-bold">Projects</h3>
-            <p className="mt-3 text-muted">Selected work across AI, data, and the web.</p>
+           <p className="mt-3 text-muted">
+            A collection of full-stack, mobile, machine learning, and enterprise software projects.
+          </p>
           </div>
 
           <div className="flex gap-2">
@@ -525,6 +609,7 @@ function Projects() {
           <AnimatePresence mode="popLayout">
             {filtered.map((p) => (
               <motion.article
+                id={`project-${p.id}`}
                 key={p.id}
                 layout
                 initial={{ opacity: 0, y: 20 }}
@@ -534,12 +619,31 @@ function Projects() {
                 transition={{ duration: 0.4 }}
                 className="glass rounded-2xl p-7 flex flex-col"
               >
-                <div className="flex items-start justify-between mb-3">
-                  <h4 className="text-xl font-semibold font-display">{p.title}</h4>
-                  <span className="text-xs px-2.5 py-1 rounded-full border border-border text-muted shrink-0 ml-3">
-                    {p.category}
-                  </span>
-                </div>
+               <div className="mb-4">
+  <div className="flex items-center justify-between">
+    <h4 className="text-xl font-semibold font-display">
+      {p.title}
+    </h4>
+
+    <span className="text-xs px-2.5 py-1 rounded-full border border-border text-muted">
+      {p.category}
+    </span>
+  </div>
+
+  {p.status && (
+    <span
+      className={`inline-flex mt-3 items-center px-3 py-1 rounded-full text-xs font-medium ${
+        p.status === "Completed"
+          ? "bg-green-500/15 text-green-400 border border-green-500/30"
+          : p.status === "In Progress"
+          ? "bg-yellow-500/15 text-yellow-400 border border-yellow-500/30"
+          : "bg-gray-500/15 text-gray-400 border border-gray-500/30"
+      }`}
+    >
+      {p.status}
+    </span>
+  )}
+</div>
                 <p className="text-sm text-muted mb-5 flex-1">{p.desc}</p>
 
                 <div className="flex flex-wrap gap-2 mb-5">
@@ -601,49 +705,79 @@ function Experience() {
         </motion.h3>
 
         <div className="relative pl-8 border-l border-border space-y-12">
-          {experience.map((job, i) => (
-            <motion.div
-              key={job.company}
-              initial={{ opacity: 0, x: -16 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="relative"
-            >
-              <span
-                className="absolute -left-[38px] top-1 w-3 h-3 rounded-full"
-                style={{ background: "var(--gradient-primary)" }}
-              />
-              <div className="glass rounded-2xl p-6">
-                <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2">
-                  <h4 className="font-display font-semibold text-lg">{job.role}</h4>
-                  <span className="text-xs text-muted">{job.dates}</span>
-                </div>
-                <p className="text-sm text-blue mb-3">{job.company}</p>
-                <ul className="space-y-1.5 text-sm text-muted list-disc list-inside mb-4">
-                  {job.points.map((pt) => (
-                    <li key={pt}>{pt}</li>
-                  ))}
-                </ul>
-                <div className="flex flex-wrap gap-2">
-                  {job.tech.map((t) => (
-                    <span
-                      key={t}
-                      className="text-xs px-3 py-1 rounded-full border border-border text-muted"
-                    >
-                      {t}
+          {experience.map((job, i) => {
+            const project = projects.find((p) => p.id === job.projectId);
+
+            return (
+              <motion.div
+                key={job.company}
+                initial={{ opacity: 0, x: -16 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: i * 0.1 }}
+                className="relative"
+              >
+                <span
+                  className="absolute -left-9.5 top-1 w-3 h-3 rounded-full"
+                  style={{ background: "var(--gradient-primary)" }}
+                />
+
+                <div className="glass rounded-2xl p-6">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+                    <h4 className="font-display font-semibold text-lg">
+                      {job.role}
+                    </h4>
+
+                    <span className="text-xs text-muted">
+                      {job.dates}
                     </span>
-                  ))}
+                  </div>
+
+                  <p className="text-sm text-blue mb-3">
+                    {job.company}
+                  </p>
+
+                  <ul className="space-y-1.5 text-sm text-muted list-disc list-inside mb-4">
+                    {job.points.map((pt) => (
+                      <li key={pt}>{pt}</li>
+                    ))}
+                  </ul>
+
+                  <div className="flex flex-wrap gap-2">
+                    {job.tech.map((t) => (
+                      <span
+                        key={t}
+                        className="text-xs px-3 py-1 rounded-full border border-border text-muted"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+
+                  {project && (
+                    <button
+                      onClick={() =>
+                        document
+                          .getElementById(`project-${job.projectId}`)
+                          ?.scrollIntoView({
+                            behavior: "smooth",
+                            block: "center",
+                          })
+                      }
+                      className="mt-5 inline-flex items-center gap-2 text-sm px-4 py-2 rounded-full border border-border hover:border-blue hover:text-blue transition"
+                    >
+                      View Related Project →
+                    </button>
+                  )}
                 </div>
-              </div>
-            </motion.div>
-          ))}
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>
   );
 }
-
 /* ---------------------------------------------------------------- */
 /* Achievements                                                       */
 /* ---------------------------------------------------------------- */

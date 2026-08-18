@@ -24,7 +24,7 @@ export default function Contact() {
           className="text-center mb-14"
         >
           <h3 className="font-display text-4xl md:text-5xl font-bold">
-            Let's build something <span className="text-gradient">amazing</span> together.
+            Let &apos;s build something <span className="text-gradient">amazing</span> together.
           </h3>
           <p className="mt-4 text-muted max-w-xl mx-auto">
             Open to internships and collaborations in AI, Machine Learning, and full-stack
@@ -118,7 +118,7 @@ export default function Contact() {
               href="mailto:hello@example.com"
               className="flex items-center gap-3 text-foreground hover:text-blue transition"
             >
-              <Mail size={20} /> hello@example.com
+              <Mail size={20} /> alaasekiou21@gmail.com
             </a>
             <div className="flex items-center gap-3 text-muted">
               <MapPin size={20} /> Algiers, Algeria
