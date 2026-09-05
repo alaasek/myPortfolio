@@ -152,7 +152,7 @@ const projects: Project[] = [
   {
     id: 6,
     title: "HR Management",
-    category: "Web",
+    category: "Full-Stack",
     desc: "HR management tool for tracking employee records and internal workflows.",
     tags: ["HTML", "Tailwind", "JavaScript"],
     live: "#",
