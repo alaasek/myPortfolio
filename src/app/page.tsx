@@ -178,17 +178,19 @@ const projects: Project[] = [
   id: 8,
   title: "Modern E-Commerce Platform",
   category: "Full-Stack",
-  desc: "A modern e-commerce platform currently under active development. Features include product browsing, responsive shopping experience, authentication, shopping cart, and a scalable architecture designed for future payment integration, order management, and an administrative dashboard.",
+  desc: "Fluid Next.js online shop built for Algeria — CCP payment, WhatsApp order handoff, and real customer accounts on Supabase.",
   tags: [
     "Next.js",
     "TypeScript",
     "Tailwind CSS",
-    "React",
+    "React", 
+    "PLpgSQL",
+    "JavaScript",
     "E-Commerce"
   ],
-  live: "https://business-frontend-blush.vercel.app/",
-  repo: "https://github.com/alaasek/businessFrontend",
-  status: "In Progress"
+  live: "https://business-frontend-alaasekiou21-5696s-projects.vercel.app/",
+  repo: "https://github.com/alaasek/e-comWeb",
+  status: "Completed"
 },
 ];
 
