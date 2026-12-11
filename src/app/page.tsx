@@ -2,12 +2,54 @@
 
 import { FormEvent, useState } from "react";
 import Image from "next/image";
+import { motion, MotionConfig, useMotionValue, useSpring, useTransform, useReducedMotion } from "framer-motion";
 import { Menu, ArrowUpRight } from "lucide-react";
 import { FILTERS, projects, skills, achievements } from "./data";
 
 const NAV = ["About", "Skills", "Projects", "Experience", "Achievements", "Contact"];
 const EMAIL = "alaasekiou21@gmail.com";
+const reveal = {
+  initial: { opacity: 0, y: 40 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, amount: "some" as const },
+  transition: { duration: 0.6 },
+};
+const rise = (delay: number) => ({
+  initial: { opacity: 0, y: 30 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.6, delay },
+});
 const H2 = "font-serif text-3xl md:text-4xl mb-8";
+
+function Portrait3D() {
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const reduce = useReducedMotion();
+  const rotateY = useSpring(useTransform(x, [-0.5, 0.5], [-14, 14]), { stiffness: 120, damping: 18 });
+  const rotateX = useSpring(useTransform(y, [-0.5, 0.5], [10, -10]), { stiffness: 120, damping: 18 });
+
+  return (
+    <div className="w-full max-w-md" style={{ perspective: 900 }}
+      onPointerMove={(e) => {
+        if (reduce) return;
+        const r = e.currentTarget.getBoundingClientRect();
+        x.set((e.clientX - r.left) / r.width - 0.5);
+        y.set((e.clientY - r.top) / r.height - 0.5);
+      }}
+      onPointerLeave={() => { x.set(0); y.set(0); }}>
+      <motion.div className="relative" style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}>
+        <motion.div aria-hidden="true" initial={{ scale: 0 }} animate={{ scale: 1 }}
+          transition={{ duration: 1, delay: 0.3 }} style={{ z: -60 }}
+          className="absolute inset-x-0 top-[8%] aspect-square rounded-full bg-gradient-to-br from-pink to-pink-bg shadow-2xl" />
+        <motion.div initial={{ y: 80, opacity: 0 }} animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 1, delay: 0.5 }} style={{ z: 50 }} className="relative">
+          <Image src="/profile-hd.png" alt="Portrait of Alaa Sekiou" width={800} height={800} priority unoptimized
+            className="w-full drop-shadow-[0_20px_30px_rgba(0,0,0,0.55)]" />
+        </motion.div>
+      </motion.div>
+    </div>
+  );
+}
 
 export default function Home() {
   const [open, setOpen] = useState(false);
@@ -25,6 +67,7 @@ export default function Home() {
   ));
 
   return (
+    <MotionConfig reducedMotion="user">
     <div id="home">
       <header className="sticky top-0 z-40 border-b border-line bg-bg">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
@@ -36,26 +79,23 @@ export default function Home() {
       </header>
 
       <main>
-        <section className="border-b border-line">
-          <div className="wrap grid lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-7 flex flex-col gap-6 items-start">
-              <span className="rounded-sm bg-pink-bg px-3 py-1 font-mono text-xs uppercase">AI Engineering • Full-Stack • Algiers</span>
-              <h1 className="font-serif text-4xl md:text-6xl">AI Engineer &amp; <em className="text-mint">Full-Stack</em> Developer</h1>
-              <p className="text-lg text-muted max-w-prose">Master 2 student in Intelligent Computer Systems at USTHB, working on data science, intelligent systems and reliable software.</p>
-              <div className="flex flex-wrap gap-4">
-                <a href="#projects" className="btn btn-main">Explore Projects</a>
-                <a href="/resume.pdf" download className="btn">Download Resume</a>
-              </div>
-            </div>
-            <div className="lg:col-span-5 w-full max-w-sm mx-auto lg:mr-0 card">
-              <Image src="/profile.png" alt="Portrait of Alaa Sekiou" width={400} height={500} priority className="w-full aspect-[4/5] object-cover object-top rounded-xl" />
-              <p className="font-mono text-xs text-muted">M2 SII • USTHB ALGIERS</p>
-            </div>
+        <section className="border-b border-line overflow-hidden">
+          <div className="max-w-4xl mx-auto px-6 pt-12 md:pt-16 flex flex-col items-center text-center gap-5">
+            <motion.h1 {...rise(0)} className="font-serif text-4xl md:text-6xl">
+              I’m Alaa,<br />AI Engineer &amp; <em className="text-mint">Full-Stack</em> Developer
+            </motion.h1>
+            <motion.p {...rise(0.15)} className="text-lg text-muted max-w-prose">Master 2 student in Intelligent Computer Systems at USTHB, working on data science, intelligent systems and reliable software.</motion.p>
+            <motion.div {...rise(0.3)} className="flex flex-wrap justify-center gap-4">
+              <a href="#projects" className="btn btn-main">Explore Projects</a>
+              <a href="/resume.pdf" download className="btn">Download Resume</a>
+            </motion.div>
+
+            <Portrait3D />
           </div>
         </section>
 
         <section id="about" className="border-b border-line bg-low">
-          <div className="wrap grid lg:grid-cols-2 gap-8">
+          <motion.div {...reveal} className="wrap grid lg:grid-cols-2 gap-8">
             <div>
               <h2 className={H2}>About Me</h2>
               <p className="text-lg text-muted">I turn complex ideas into scalable applications, combining data analysis, machine learning and software engineering. I am interested in interdisciplinary research, complex-systems modelling and socio-environmental challenges.</p>
@@ -69,11 +109,11 @@ export default function Home() {
               </ul>
               <p className="text-muted">Arabic (native) • French (fluent) • English (fluent)</p>
             </div>
-          </div>
+          </motion.div>
         </section>
 
         <section id="skills" className="border-b border-line">
-          <div className="wrap">
+          <motion.div {...reveal} className="wrap">
             <h2 className={H2}>Technical Stack</h2>
             <div className="grid md:grid-cols-3 gap-6">
               {skills.map(([title, list]) => (
@@ -83,11 +123,11 @@ export default function Home() {
                 </div>
               ))}
             </div>
-          </div>
+          </motion.div>
         </section>
 
         <section id="projects" className="border-b border-line bg-low">
-          <div className="wrap">
+          <motion.div {...reveal} className="wrap">
             <h2 className={H2}>Projects</h2>
             <div className="flex flex-wrap gap-2 mb-8">
               {FILTERS.map((f) => (
@@ -96,7 +136,7 @@ export default function Home() {
             </div>
             <div className="grid md:grid-cols-2 gap-6">
               {projects.filter((p) => filter === "All" || p.category === filter).map((p) => (
-                <article key={p.title} className="card justify-between hover:border-mint">
+                <motion.article key={p.title} layout initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} whileHover={{ y: -6 }} className="card justify-between hover:border-mint">
                   <div className="flex justify-between gap-3 font-mono text-[11px] text-pink uppercase">
                     <span>{p.category}</span><span>{p.status}</span>
                   </div>
@@ -109,14 +149,14 @@ export default function Home() {
                       {p.live && <a href={p.live} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1">{p.live.endsWith("releases") ? "Release" : "Live"} <ArrowUpRight size={14} /></a>}
                     </span>
                   </footer>
-                </article>
+                </motion.article>
               ))}
             </div>
-          </div>
+          </motion.div>
         </section>
 
         <section id="experience" className="border-b border-line">
-          <div className="wrap grid lg:grid-cols-12 gap-8">
+          <motion.div {...reveal} className="wrap grid lg:grid-cols-12 gap-8">
             <div className="lg:col-span-5">
               <h2 className={H2}>Experience</h2>
               <article className="card">
@@ -138,11 +178,11 @@ export default function Home() {
                 ))}
               </div>
             </div>
-          </div>
+          </motion.div>
         </section>
 
         <section id="contact" className="bg-low">
-          <div className="wrap grid lg:grid-cols-2 gap-8">
+          <motion.div {...reveal} className="wrap grid lg:grid-cols-2 gap-8">
             <div className="flex flex-col gap-4 items-start">
               <h2 className="font-serif text-3xl md:text-4xl">Let’s build something <em className="text-mint">thoughtful</em> together.</h2>
               <p className="text-muted">Open to internships, research collaborations and AI or full-stack opportunities.</p>
@@ -156,7 +196,7 @@ export default function Home() {
               <textarea name="message" required rows={4} placeholder="Tell me about the opportunity or project..." aria-label="Message" className="field resize-none" />
               <button className="btn btn-main self-end">Send Message</button>
             </form>
-          </div>
+          </motion.div>
         </section>
       </main>
 
@@ -166,5 +206,6 @@ export default function Home() {
         </div>
       </footer>
     </div>
+    </MotionConfig>
   );
 }
