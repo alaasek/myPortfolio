@@ -7,7 +7,7 @@ export const projects: Project[] = [
   { title: "KnowFlow AI — RAG Document Assistant", category: "AI", status: "In Progress", repo: gh + "RAG-chatbot",
     desc: "Indexes PDF, DOCX, Markdown and TXT files with semantic embeddings and answers questions with document references.",
     stack: "FastAPI • Next.js • ChromaDB • Sentence Transformers • Ollama" },
-  { title: "Climate Data Mining — Algeria", category: "Machine Learning", repo: gh + "climate-data-mining", // TODO: confirm repo
+  { title: "Climate Data Mining — Algeria", category: "Machine Learning", repo: gh + "algeria-climate-data-mining", // TODO: confirm repo
     desc: "ERA5-Land monthly data since 2015: preprocessing, 3-class 2 m temperature classification (KNN, SVM, Random Forest, ensembles) and clustering (K-Means, DBSCAN, AGNES, AutoEncoder-KMeans).",
     stack: "Python • Pandas • NumPy • Scikit-learn" },
   { title: "Crop Classification from Satellite Imagery", category: "Machine Learning", repo: gh + "crop-classificationML",
@@ -16,7 +16,7 @@ export const projects: Project[] = [
   { title: "Smart Interactive Whiteboard", category: "Computer Vision", repo: gh + "smart-whiteboard", // TODO: confirm repo
     desc: "Camera-driven whiteboard: hand or pointer tracking, geometric calibration, two-button remote, menus, annotation and drawing.",
     stack: "Python • NumPy • OpenCV" },
-  { title: "Information Retrieval Evaluation", category: "AI", repo: gh + "information-retrieval", // TODO: confirm repo
+  { title: "Information Retrieval Evaluation", category: "AI", repo: gh + "IR-Systems-Evaluation-", // TODO: confirm repo
     desc: "Compares VSM, LSI, BM25, BIR and language models on MEDLINE (1,033 documents, 30 queries) with MAP, nDCG, MRR and Precision-Recall curves.",
     stack: "Python • NLP • Streamlit" },
   { title: "Bank Guarantee Management", category: "Full-Stack", status: "Completed", repo: gh + "PFE", live: gh + "PFE/releases",
